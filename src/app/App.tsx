@@ -533,7 +533,7 @@ function AppInner() {
         </Suspense>
       </main>
 
-      {showFooter && <Footer onAdminClick={() => navigateTo('admin-login')} onNavigatePage={navigateTo as (page: string) => void} />}
+      {showFooter && <Footer onNavigatePage={navigateTo as (page: string) => void} />}
 
 
       <AuthModal

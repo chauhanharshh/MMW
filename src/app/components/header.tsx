@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Plane, User, Menu, X, Phone } from 'lucide-react';
 import { SHOW_HELICOPTERS } from '../../contexts/ConfigContext';
+import { getPagePath, handleSpaLinkClick } from '../../lib/routes';
 import ThemeToggle from './ui/ThemeToggle';
 
 export type NavPage = 'home' | 'char-dham' | 'helicopters' | 'tours' | 'treks' | 'chalo-series' | 'search' | 'about-us' | 'pricing';
@@ -72,8 +73,9 @@ export function Header({
         <div className="flex h-14 items-center justify-between gap-6">
 
           {/* Logo */}
-          <button
-            onClick={() => handleNav('home')}
+          <a
+            href={getPagePath('home')}
+            onClick={(e) => handleSpaLinkClick(e, () => handleNav('home'))}
             className="flex items-center gap-3 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 rounded transition-all"
             aria-label="MapsMyWay — go to homepage"
           >
@@ -81,16 +83,17 @@ export function Header({
               <img src="/logo.webp" alt="MapsMyWay" width={128} height={128} className="w-8 h-8 object-contain" />
             </div>
             <span className={`header-brand-text text-[15px] font-bold tracking-tight transition-colors`}>MapsMyWay</span>
-          </button>
+          </a>
 
           {/* Desktop Nav */}
           <nav className="hidden md:flex items-center gap-1" role="navigation" aria-label="Main navigation">
             {navLinks.map((link) => {
               const active = isActive(link.page);
               return (
-                <button
+                <a
                   key={link.label}
-                  onClick={() => handleNav(link.page)}
+                  href={getPagePath(link.page)}
+                  onClick={(e) => handleSpaLinkClick(e, () => handleNav(link.page))}
                   aria-current={active ? 'page' : undefined}
                   className={[
                     'header-nav-link relative px-3 py-2 text-sm font-medium rounded transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/30',
@@ -101,7 +104,7 @@ export function Header({
                   {active && (
                     <span className={`absolute bottom-0 left-3 right-3 h-0.5 rounded-t transition-colors ${isNight ? 'bg-white' : 'bg-blue-600'}`} aria-hidden="true" />
                   )}
-                </button>
+                </a>
               );
             })}
           </nav>
@@ -158,9 +161,10 @@ export function Header({
           {navLinks.map((link) => {
             const active = isActive(link.page);
             return (
-              <button
+              <a
                 key={link.label}
-                onClick={() => handleNav(link.page)}
+                href={getPagePath(link.page)}
+                onClick={(e) => handleSpaLinkClick(e, () => handleNav(link.page))}
                 aria-current={active ? 'page' : undefined}
                 className={[
                   'mobile-nav-link block w-full text-left px-4 py-3.5 text-[15px] font-medium rounded-xl transition-all duration-300',
@@ -171,7 +175,7 @@ export function Header({
                 style={{ color: active ? '' : 'var(--nav-text)' }}
               >
                 {link.label}
-              </button>
+              </a>
             );
           })}
           

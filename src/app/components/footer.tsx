@@ -1,11 +1,11 @@
 import { Plane, Facebook, Twitter, Instagram, Linkedin, Mail, Phone, MapPin } from 'lucide-react';
+import { getPagePath, handleSpaLinkClick } from '../../lib/routes';
 
 interface FooterProps {
-  onAdminClick?: () => void;
   onNavigatePage?: (page: string) => void;
 }
 
-export function Footer({ onAdminClick, onNavigatePage }: FooterProps) {
+export function Footer({ onNavigatePage }: FooterProps) {
   const year = new Date().getFullYear();
 
   return (
@@ -64,21 +64,23 @@ export function Footer({ onAdminClick, onNavigatePage }: FooterProps) {
                 { name: 'Partner With Us', page: 'partner-with-us' }
               ].map((item) => (
                 <li key={item.name}>
-                  <button
-                    onClick={() => onNavigatePage?.(item.page)}
+                  <a
+                    href={getPagePath(item.page)}
+                    onClick={(e) => handleSpaLinkClick(e, () => onNavigatePage?.(item.page))}
                     className="hover:text-white transition-colors focus-visible:outline-none focus-visible:underline text-left"
                   >
                     {item.name}
-                  </button>
+                  </a>
                 </li>
               ))}
               <li>
-                <button
-                  onClick={() => onNavigatePage?.('chalo-series')}
+                <a
+                  href={getPagePath('chalo-series')}
+                  onClick={(e) => handleSpaLinkClick(e, () => onNavigatePage?.('chalo-series'))}
                   className="hover:text-white transition-colors focus-visible:outline-none focus-visible:underline text-left"
                 >
                   Chalo Series
-                </button>
+                </a>
               </li>
             </ul>
           </nav>
@@ -95,12 +97,13 @@ export function Footer({ onAdminClick, onNavigatePage }: FooterProps) {
                 { name: 'FAQs', page: 'faqs' }
               ].map((item) => (
                 <li key={item.name}>
-                  <button
-                    onClick={() => onNavigatePage?.(item.page)}
+                  <a
+                    href={getPagePath(item.page)}
+                    onClick={(e) => handleSpaLinkClick(e, () => onNavigatePage?.(item.page))}
                     className="hover:text-white transition-colors focus-visible:outline-none focus-visible:underline text-left"
                   >
                     {item.name}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -166,16 +169,6 @@ export function Footer({ onAdminClick, onNavigatePage }: FooterProps) {
                 avaialable.com
               </a>
             </span>
-
-            {onAdminClick && (
-              <button
-                onClick={onAdminClick}
-                className="text-white/20 hover:text-white/50 transition-colors"
-                aria-label="Administrator access"
-              >
-                Admin
-              </button>
-            )}
           </div>
         </div>
       </div>
